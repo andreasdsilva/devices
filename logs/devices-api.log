@@ -1,0 +1,673 @@
+2025-11-12 14:55:23.428 [main] INFO  g.c.devices.DevicesApplication - Starting DevicesApplication using Java 21.0.8 with PID 10357 (/home/andreas/Desktop/Projects/devices/build/classes/java/main started by andreas in /home/andreas/Desktop/Projects/devices)
+2025-11-12 14:55:23.436 [main] DEBUG g.c.devices.DevicesApplication - Running with Spring Boot v3.3.5, Spring v6.1.14
+2025-11-12 14:55:23.437 [main] INFO  g.c.devices.DevicesApplication - No active profile set, falling back to 1 default profile: "default"
+2025-11-12 14:55:24.522 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-12 14:55:24.572 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 44 ms. Found 1 JPA repository interface.
+2025-11-12 14:55:25.324 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-11-12 14:55:25.336 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-11-12 14:55:25.337 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+2025-11-12 14:55:25.399 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-11-12 14:55:25.399 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1915 ms
+2025-11-12 14:55:25.797 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-11-12 14:55:26.848 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Failed to initialize dependency 'flywayInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/autoconfigure/flyway/FlywayAutoConfiguration$FlywayConfiguration.class]: Unable to obtain connection from database: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+
+2025-11-12 14:55:26.856 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-11-12 14:55:26.876 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-11-12 14:55:26.892 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Failed to initialize dependency 'flywayInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/autoconfigure/flyway/FlywayAutoConfiguration$FlywayConfiguration.class]: Unable to obtain connection from database: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:205)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:954)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:625)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
+	at global.challenge.devices.DevicesApplication.main(DevicesApplication.java:10)
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/autoconfigure/flyway/FlywayAutoConfiguration$FlywayConfiguration.class]: Unable to obtain connection from database: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1806)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:313)
+	... 10 common frames omitted
+Caused by: org.flywaydb.core.internal.exception.FlywaySqlException: Unable to obtain connection from database: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+
+	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:60)
+	at org.flywaydb.core.internal.jdbc.JdbcConnectionFactory.<init>(JdbcConnectionFactory.java:72)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:134)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:147)
+	at org.springframework.boot.autoconfigure.flyway.FlywayMigrationInitializer.afterPropertiesSet(FlywayMigrationInitializer.java:66)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1853)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1802)
+	... 17 common frames omitted
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:352)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:273)
+	at org.postgresql.Driver.makeConnection(Driver.java:446)
+	at org.postgresql.Driver.connect(Driver.java:298)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:137)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:360)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:202)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:461)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:550)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:98)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:48)
+	... 23 common frames omitted
+Caused by: java.net.ConnectException: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:260)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:121)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:140)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:268)
+	... 35 common frames omitted
+2025-11-12 14:59:44.395 [main] INFO  g.c.devices.DevicesApplication - Starting DevicesApplication using Java 21.0.8 with PID 12036 (/home/andreas/Desktop/Projects/devices/build/classes/java/main started by andreas in /home/andreas/Desktop/Projects/devices)
+2025-11-12 14:59:44.397 [main] DEBUG g.c.devices.DevicesApplication - Running with Spring Boot v3.3.5, Spring v6.1.14
+2025-11-12 14:59:44.398 [main] INFO  g.c.devices.DevicesApplication - No active profile set, falling back to 1 default profile: "default"
+2025-11-12 14:59:45.409 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-12 14:59:45.467 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 44 ms. Found 1 JPA repository interface.
+2025-11-12 14:59:46.193 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-11-12 14:59:46.206 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-11-12 14:59:46.206 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+2025-11-12 14:59:46.255 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-11-12 14:59:46.256 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1813 ms
+2025-11-12 14:59:46.657 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-11-12 14:59:46.809 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@20231384
+2025-11-12 14:59:46.811 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-11-12 14:59:46.832 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5432/devices_db (PostgreSQL 16.10)
+2025-11-12 14:59:46.871 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 0 migrations (execution time 00:00.017s)
+2025-11-12 14:59:46.871 [main] WARN  o.f.core.internal.command.DbValidate - No migrations found. Are your locations set up correctly?
+2025-11-12 14:59:46.913 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+2025-11-12 14:59:46.917 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2025-11-12 14:59:47.038 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-12 14:59:47.084 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2025-11-12 14:59:47.112 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-11-12 14:59:47.371 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-12 14:59:47.414 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-11-12 14:59:48.091 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-12 14:59:48.128 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+2025-11-12 14:59:48.128 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+2025-11-12 14:59:48.129 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-11-12 14:59:48.133 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-11-12 14:59:48.136 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-11-12 14:59:48.158 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-11-12 14:59:48.173 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1806)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:205)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:954)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:625)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
+	at global.challenge.devices.DevicesApplication.main(DevicesApplication.java:10)
+Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1853)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1802)
+	... 15 common frames omitted
+Caused by: org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateTable(AbstractSchemaValidator.java:135)
+	at org.hibernate.tool.schema.internal.GroupedSchemaValidatorImpl.validateTables(GroupedSchemaValidatorImpl.java:46)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.performValidation(AbstractSchemaValidator.java:98)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.doValidation(AbstractSchemaValidator.java:76)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:289)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:322)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:457)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1506)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 19 common frames omitted
+2025-11-12 20:22:34.395 [main] INFO  g.c.devices.DevicesApplication - Starting DevicesApplication using Java 21.0.8 with PID 8679 (/home/andreas/Desktop/Projects/devices/build/classes/java/main started by andreas in /home/andreas/Desktop/Projects/devices)
+2025-11-12 20:22:34.398 [main] DEBUG g.c.devices.DevicesApplication - Running with Spring Boot v3.3.5, Spring v6.1.14
+2025-11-12 20:22:34.399 [main] INFO  g.c.devices.DevicesApplication - No active profile set, falling back to 1 default profile: "default"
+2025-11-12 20:22:35.812 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-12 20:22:35.879 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 57 ms. Found 1 JPA repository interface.
+2025-11-12 20:22:36.842 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-11-12 20:22:36.860 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-11-12 20:22:36.860 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+2025-11-12 20:22:36.931 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-11-12 20:22:36.931 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2472 ms
+2025-11-12 20:22:37.477 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-11-12 20:22:37.677 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@f3876ef
+2025-11-12 20:22:37.678 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-11-12 20:22:37.706 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5432/devices_db (PostgreSQL 16.10)
+2025-11-12 20:22:37.757 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 0 migrations (execution time 00:00.025s)
+2025-11-12 20:22:37.757 [main] WARN  o.f.core.internal.command.DbValidate - No migrations found. Are your locations set up correctly?
+2025-11-12 20:22:37.824 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+2025-11-12 20:22:37.827 [main] INFO  o.f.core.internal.command.DbMigrate - Schema "public" is up to date. No migration necessary.
+2025-11-12 20:22:37.967 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-12 20:22:38.038 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2025-11-12 20:22:38.075 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-11-12 20:22:38.410 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-12 20:22:38.471 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-11-12 20:22:39.416 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-12 20:22:39.466 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+2025-11-12 20:22:39.467 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+2025-11-12 20:22:39.467 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-11-12 20:22:39.473 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-11-12 20:22:39.477 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-11-12 20:22:39.501 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-11-12 20:22:39.521 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1806)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:205)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:954)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:625)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
+	at global.challenge.devices.DevicesApplication.main(DevicesApplication.java:10)
+Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1853)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1802)
+	... 15 common frames omitted
+Caused by: org.hibernate.tool.schema.spi.SchemaManagementException: Schema-validation: missing table [devices]
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.validateTable(AbstractSchemaValidator.java:135)
+	at org.hibernate.tool.schema.internal.GroupedSchemaValidatorImpl.validateTables(GroupedSchemaValidatorImpl.java:46)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.performValidation(AbstractSchemaValidator.java:98)
+	at org.hibernate.tool.schema.internal.AbstractSchemaValidator.doValidation(AbstractSchemaValidator.java:76)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:289)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:322)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:457)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1506)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 19 common frames omitted
+2025-11-12 20:25:31.607 [main] INFO  g.c.devices.DevicesApplication - Starting DevicesApplication using Java 21.0.8 with PID 9604 (/home/andreas/Desktop/Projects/devices/build/classes/java/main started by andreas in /home/andreas/Desktop/Projects/devices)
+2025-11-12 20:25:31.609 [main] DEBUG g.c.devices.DevicesApplication - Running with Spring Boot v3.3.5, Spring v6.1.14
+2025-11-12 20:25:31.610 [main] INFO  g.c.devices.DevicesApplication - No active profile set, falling back to 1 default profile: "default"
+2025-11-12 20:25:33.055 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-12 20:25:33.131 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 60 ms. Found 1 JPA repository interface.
+2025-11-12 20:25:34.127 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-11-12 20:25:34.144 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-11-12 20:25:34.145 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+2025-11-12 20:25:34.212 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-11-12 20:25:34.212 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2544 ms
+2025-11-12 20:25:34.715 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-11-12 20:25:34.917 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1c58d7be
+2025-11-12 20:25:34.919 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-11-12 20:25:34.952 [main] INFO  org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:5432/devices_db (PostgreSQL 16.10)
+2025-11-12 20:25:35.010 [main] INFO  o.f.core.internal.command.DbValidate - Successfully validated 2 migrations (execution time 00:00.035s)
+2025-11-12 20:25:35.072 [main] INFO  o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+2025-11-12 20:25:35.094 [main] INFO  o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - create devices table"
+2025-11-12 20:25:35.150 [main] INFO  o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - add indexes"
+2025-11-12 20:25:35.181 [main] INFO  o.f.core.internal.command.DbMigrate - Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.051s)
+2025-11-12 20:25:35.328 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-12 20:25:35.395 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2025-11-12 20:25:35.451 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-11-12 20:25:35.816 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-12 20:25:35.875 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-11-12 20:25:36.829 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-12 20:25:36.872 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-11-12 20:25:38.589 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
+2025-11-12 20:25:38.691 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-11-12 20:25:38.712 [main] INFO  g.c.devices.DevicesApplication - Started DevicesApplication in 7.765 seconds (process running for 8.235)
+2025-11-12 20:26:48.311 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-11-12 20:26:48.311 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-11-12 20:26:48.313 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-11-12 20:27:01.070 [http-nio-8080-exec-2] ERROR g.c.d.e.GlobalExceptionHandler - Unexpected error: 
+org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize value of type `global.challenge.devices.model.enums.DeviceState` from String "AVAILABLE": not one of the values accepted for Enum class: [available, inactive, in-use]
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.readJavaType(AbstractJackson2HttpMessageConverter.java:406)
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.read(AbstractJackson2HttpMessageConverter.java:354)
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodArgumentResolver.readWithMessageConverters(AbstractMessageConverterMethodArgumentResolver.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.readWithMessageConverters(RequestResponseBodyMethodProcessor.java:161)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestResponseBodyMethodProcessor.resolveArgument(RequestResponseBodyMethodProcessor.java:135)
+	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122)
+	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:178)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.boot.actuate.web.exchanges.servlet.HttpExchangesFilter.doFilterInternal(HttpExchangesFilter.java:89)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:113)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `global.challenge.devices.model.enums.DeviceState` from String "AVAILABLE": not one of the values accepted for Enum class: [available, inactive, in-use]
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 4, column: 14] (through reference chain: global.challenge.devices.model.dto.request.CreateDeviceRequestDTO["state"])
+	at com.fasterxml.jackson.databind.exc.InvalidFormatException.from(InvalidFormatException.java:67)
+	at com.fasterxml.jackson.databind.DeserializationContext.weirdStringException(DeserializationContext.java:1958)
+	at com.fasterxml.jackson.databind.DeserializationContext.handleWeirdStringValue(DeserializationContext.java:1245)
+	at com.fasterxml.jackson.databind.deser.std.EnumDeserializer._deserializeAltString(EnumDeserializer.java:447)
+	at com.fasterxml.jackson.databind.deser.std.EnumDeserializer._fromString(EnumDeserializer.java:304)
+	at com.fasterxml.jackson.databind.deser.std.EnumDeserializer.deserialize(EnumDeserializer.java:273)
+	at com.fasterxml.jackson.databind.deser.impl.MethodProperty.deserializeAndSet(MethodProperty.java:129)
+	at com.fasterxml.jackson.databind.deser.BeanDeserializer.deserializeFromObject(BeanDeserializer.java:399)
+	at com.fasterxml.jackson.databind.deser.BeanDeserializer.deserialize(BeanDeserializer.java:185)
+	at com.fasterxml.jackson.databind.deser.DefaultDeserializationContext.readRootValue(DefaultDeserializationContext.java:342)
+	at com.fasterxml.jackson.databind.ObjectReader._bindAndClose(ObjectReader.java:2125)
+	at com.fasterxml.jackson.databind.ObjectReader.readValue(ObjectReader.java:1501)
+	at org.springframework.http.converter.json.AbstractJackson2HttpMessageConverter.readJavaType(AbstractJackson2HttpMessageConverter.java:395)
+	... 59 common frames omitted
+2025-11-12 20:27:33.465 [http-nio-8080-exec-3] INFO  g.c.d.controller.DeviceController - Creating new device: iPhone 15 Pro
+2025-11-12 20:27:33.475 [http-nio-8080-exec-3] DEBUG g.c.d.service.impl.DeviceServiceImpl - Creating device with name: iPhone 15 Pro
+2025-11-12 20:27:33.531 [http-nio-8080-exec-3] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 119de192-6bd6-4dbb-8238-7a33e67795ae
+2025-11-12 20:27:33.551 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        devices
+        (brand, creation_time, last_modified_time, name, state, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2025-11-12 20:27:33.563 [http-nio-8080-exec-3] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 119de192-6bd6-4dbb-8238-7a33e67795ae
+2025-11-12 20:27:44.899 [http-nio-8080-exec-5] INFO  g.c.d.controller.DeviceController - Creating new device: Galaxy S24 Ultra
+2025-11-12 20:27:44.901 [http-nio-8080-exec-5] DEBUG g.c.d.service.impl.DeviceServiceImpl - Creating device with name: Galaxy S24 Ultra
+2025-11-12 20:27:44.904 [http-nio-8080-exec-5] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 78ea5707-a51b-48c3-8239-4cd7dcf8aa98
+2025-11-12 20:27:44.905 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        devices
+        (brand, creation_time, last_modified_time, name, state, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2025-11-12 20:27:44.911 [http-nio-8080-exec-5] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 78ea5707-a51b-48c3-8239-4cd7dcf8aa98
+2025-11-12 20:27:54.150 [http-nio-8080-exec-7] INFO  g.c.d.controller.DeviceController - Creating new device: MacBook Pro M3
+2025-11-12 20:27:54.153 [http-nio-8080-exec-7] DEBUG g.c.d.service.impl.DeviceServiceImpl - Creating device with name: MacBook Pro M3
+2025-11-12 20:27:54.154 [http-nio-8080-exec-7] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 970e521e-e9f8-418b-a45f-00ff682a9de1
+2025-11-12 20:27:54.156 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        devices
+        (brand, creation_time, last_modified_time, name, state, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2025-11-12 20:27:54.246 [http-nio-8080-exec-7] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 970e521e-e9f8-418b-a45f-00ff682a9de1
+2025-11-12 20:28:09.544 [http-nio-8080-exec-10] INFO  g.c.d.controller.DeviceController - Creating new device: iPhone 15 Pro
+2025-11-12 20:28:09.545 [http-nio-8080-exec-10] DEBUG g.c.d.service.impl.DeviceServiceImpl - Creating device with name: iPhone 15 Pro
+2025-11-12 20:28:09.547 [http-nio-8080-exec-10] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: bc03d687-84aa-42ae-a446-f456b3a69d0d
+2025-11-12 20:28:09.548 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        devices
+        (brand, creation_time, last_modified_time, name, state, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2025-11-12 20:28:09.552 [http-nio-8080-exec-10] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: bc03d687-84aa-42ae-a446-f456b3a69d0d
+2025-11-12 20:28:09.575 [http-nio-8080-exec-1] INFO  g.c.d.controller.DeviceController - Creating new device: Galaxy S24
+2025-11-12 20:28:09.576 [http-nio-8080-exec-1] DEBUG g.c.d.service.impl.DeviceServiceImpl - Creating device with name: Galaxy S24
+2025-11-12 20:28:09.578 [http-nio-8080-exec-1] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 77483b12-cf87-4820-8753-88b1fac5ee93
+2025-11-12 20:28:09.579 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        devices
+        (brand, creation_time, last_modified_time, name, state, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2025-11-12 20:28:09.584 [http-nio-8080-exec-1] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 77483b12-cf87-4820-8753-88b1fac5ee93
+2025-11-12 20:28:09.608 [http-nio-8080-exec-3] INFO  g.c.d.controller.DeviceController - Creating new device: MacBook Pro M3
+2025-11-12 20:28:09.608 [http-nio-8080-exec-3] DEBUG g.c.d.service.impl.DeviceServiceImpl - Creating device with name: MacBook Pro M3
+2025-11-12 20:28:09.610 [http-nio-8080-exec-3] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 82cd3d10-8eda-4304-ab78-87b6b56cd78d
+2025-11-12 20:28:09.611 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        devices
+        (brand, creation_time, last_modified_time, name, state, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2025-11-12 20:28:09.615 [http-nio-8080-exec-3] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 82cd3d10-8eda-4304-ab78-87b6b56cd78d
+2025-11-12 20:28:09.637 [http-nio-8080-exec-4] INFO  g.c.d.controller.DeviceController - Fetching all devices
+2025-11-12 20:28:09.638 [http-nio-8080-exec-4] DEBUG g.c.d.service.impl.DeviceServiceImpl - Fetching all devices
+2025-11-12 20:28:09.741 [http-nio-8080-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.id,
+        d1_0.brand,
+        d1_0.creation_time,
+        d1_0.last_modified_time,
+        d1_0.name,
+        d1_0.state,
+        d1_0.version 
+    from
+        devices d1_0
+2025-11-12 20:28:09.750 [http-nio-8080-exec-4] INFO  g.c.d.service.impl.DeviceServiceImpl - Found 6 devices
+2025-11-12 20:28:09.772 [http-nio-8080-exec-5] INFO  g.c.d.controller.DeviceController - Fetching devices by brand: Apple
+2025-11-12 20:28:09.773 [http-nio-8080-exec-5] DEBUG g.c.d.service.impl.DeviceServiceImpl - Fetching devices by brand: Apple
+2025-11-12 20:28:09.796 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.id,
+        d1_0.brand,
+        d1_0.creation_time,
+        d1_0.last_modified_time,
+        d1_0.name,
+        d1_0.state,
+        d1_0.version 
+    from
+        devices d1_0 
+    where
+        upper(d1_0.brand)=upper(?)
+2025-11-12 20:28:09.801 [http-nio-8080-exec-5] INFO  g.c.d.service.impl.DeviceServiceImpl - Found 4 devices for brand: Apple
+2025-11-12 20:28:09.816 [http-nio-8080-exec-7] INFO  g.c.d.controller.DeviceController - Fetching devices by state: available
+2025-11-12 20:28:09.817 [http-nio-8080-exec-7] DEBUG g.c.d.service.impl.DeviceServiceImpl - Fetching devices by state: available
+2025-11-12 20:28:09.822 [http-nio-8080-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.id,
+        d1_0.brand,
+        d1_0.creation_time,
+        d1_0.last_modified_time,
+        d1_0.name,
+        d1_0.state,
+        d1_0.version 
+    from
+        devices d1_0 
+    where
+        d1_0.state=?
+2025-11-12 20:28:09.826 [http-nio-8080-exec-7] INFO  g.c.d.service.impl.DeviceServiceImpl - Found 2 devices with state: available
+2025-11-12 20:28:09.846 [http-nio-8080-exec-9] INFO  g.c.d.controller.DeviceController - Partially updating device with ID: bc03d687-84aa-42ae-a446-f456b3a69d0d
+2025-11-12 20:28:09.847 [http-nio-8080-exec-9] DEBUG g.c.d.service.impl.DeviceServiceImpl - Partially updating device with ID: bc03d687-84aa-42ae-a446-f456b3a69d0d
+2025-11-12 20:28:09.854 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.id,
+        d1_0.brand,
+        d1_0.creation_time,
+        d1_0.last_modified_time,
+        d1_0.name,
+        d1_0.state,
+        d1_0.version 
+    from
+        devices d1_0 
+    where
+        d1_0.id=?
+2025-11-12 20:28:09.859 [http-nio-8080-exec-9] INFO  g.c.d.service.impl.DeviceServiceImpl - Device partially updated successfully: bc03d687-84aa-42ae-a446-f456b3a69d0d
+2025-11-12 20:28:09.866 [http-nio-8080-exec-9] DEBUG org.hibernate.SQL - 
+    update
+        devices 
+    set
+        brand=?,
+        last_modified_time=?,
+        name=?,
+        state=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+2025-11-12 20:28:09.871 [http-nio-8080-exec-9] INFO  g.c.d.controller.DeviceController - Device partially updated successfully: bc03d687-84aa-42ae-a446-f456b3a69d0d
+2025-11-12 20:28:09.887 [http-nio-8080-exec-1] INFO  g.c.d.controller.DeviceController - Partially updating device with ID: 77483b12-cf87-4820-8753-88b1fac5ee93
+2025-11-12 20:28:09.887 [http-nio-8080-exec-1] DEBUG g.c.d.service.impl.DeviceServiceImpl - Partially updating device with ID: 77483b12-cf87-4820-8753-88b1fac5ee93
+2025-11-12 20:28:09.888 [http-nio-8080-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.id,
+        d1_0.brand,
+        d1_0.creation_time,
+        d1_0.last_modified_time,
+        d1_0.name,
+        d1_0.state,
+        d1_0.version 
+    from
+        devices d1_0 
+    where
+        d1_0.id=?
+2025-11-12 20:28:09.894 [http-nio-8080-exec-1] ERROR g.c.d.e.GlobalExceptionHandler - Device in use: Cannot update name or brand of device with ID 77483b12-cf87-4820-8753-88b1fac5ee93: device is currently in use
+2025-11-12 20:28:09.907 [http-nio-8080-exec-3] INFO  g.c.d.controller.DeviceController - Deleting device with ID: 82cd3d10-8eda-4304-ab78-87b6b56cd78d
+2025-11-12 20:28:09.908 [http-nio-8080-exec-3] DEBUG g.c.d.service.impl.DeviceServiceImpl - Deleting device with ID: 82cd3d10-8eda-4304-ab78-87b6b56cd78d
+2025-11-12 20:28:09.909 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.id,
+        d1_0.brand,
+        d1_0.creation_time,
+        d1_0.last_modified_time,
+        d1_0.name,
+        d1_0.state,
+        d1_0.version 
+    from
+        devices d1_0 
+    where
+        d1_0.id=?
+2025-11-12 20:28:09.914 [http-nio-8080-exec-3] INFO  g.c.d.service.impl.DeviceServiceImpl - Device deleted successfully: 82cd3d10-8eda-4304-ab78-87b6b56cd78d
+2025-11-12 20:28:09.916 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    delete 
+    from
+        devices 
+    where
+        id=? 
+        and version=?
+2025-11-12 20:28:09.920 [http-nio-8080-exec-3] INFO  g.c.d.controller.DeviceController - Device deleted successfully: 82cd3d10-8eda-4304-ab78-87b6b56cd78d
+2025-11-12 20:28:09.933 [http-nio-8080-exec-5] INFO  g.c.d.controller.DeviceController - Deleting device with ID: 77483b12-cf87-4820-8753-88b1fac5ee93
+2025-11-12 20:28:09.934 [http-nio-8080-exec-5] DEBUG g.c.d.service.impl.DeviceServiceImpl - Deleting device with ID: 77483b12-cf87-4820-8753-88b1fac5ee93
+2025-11-12 20:28:09.935 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        d1_0.id,
+        d1_0.brand,
+        d1_0.creation_time,
+        d1_0.last_modified_time,
+        d1_0.name,
+        d1_0.state,
+        d1_0.version 
+    from
+        devices d1_0 
+    where
+        d1_0.id=?
+2025-11-12 20:28:09.937 [http-nio-8080-exec-5] ERROR g.c.d.e.GlobalExceptionHandler - Device in use: Cannot delete device with ID 77483b12-cf87-4820-8753-88b1fac5ee93: device is currently in use
+2025-11-12 20:28:43.579 [Test worker] INFO  g.c.d.c.DeviceControllerTest - Starting DeviceControllerTest using Java 21.0.8 with PID 10433 (started by andreas in /home/andreas/Desktop/Projects/devices)
+2025-11-12 20:28:43.582 [Test worker] INFO  g.c.d.c.DeviceControllerTest - The following 1 profile is active: "test"
+2025-11-12 20:28:44.725 [Test worker] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-12 20:28:44.788 [Test worker] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 55 ms. Found 1 JPA repository interface.
+2025-11-12 20:28:45.767 [Test worker] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 0 (http)
+2025-11-12 20:28:45.786 [Test worker] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-11-12 20:28:45.787 [Test worker] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+2025-11-12 20:28:45.883 [Test worker] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-11-12 20:28:45.884 [Test worker] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2285 ms
+2025-11-12 20:28:46.784 [Test worker] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-12 20:28:46.817 [Test worker] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-11-12 20:28:47.015 [Test worker] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2025-11-12 20:28:47.017 [Test worker] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-11-12 20:28:47.048 [Test worker] WARN  org.hibernate.dialect.Dialect - HHH000511: The 2.2.224 version for [org.hibernate.dialect.PostgreSQLDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 12.0.0. Check the community dialects project for available legacy versions.
+2025-11-12 20:28:47.055 [Test worker] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-11-12 20:28:48.158 [Test worker] DEBUG org.hibernate.SQL - drop table if exists devices cascade
+2025-11-12 20:28:48.173 [Test worker] DEBUG org.hibernate.SQL - create table devices (creation_time timestamp(6) not null, last_modified_time timestamp(6), version bigint, id uuid not null, state varchar(20) not null check (state in ('AVAILABLE','IN_USE','INACTIVE')), brand varchar(255) not null, name varchar(255) not null, primary key (id))
+2025-11-12 20:28:48.187 [Test worker] DEBUG org.hibernate.SQL - create index idx_device_brand on devices (brand)
+2025-11-12 20:28:48.188 [Test worker] DEBUG org.hibernate.SQL - create index idx_device_state on devices (state)
+2025-11-12 20:28:48.193 [Test worker] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-11-12 20:28:49.781 [Test worker] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring TestDispatcherServlet ''
+2025-11-12 20:28:49.781 [Test worker] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-11-12 20:28:49.802 [Test worker] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 0 endpoints beneath base path '/actuator'
+2025-11-12 20:28:49.828 [Test worker] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 45 ms
+2025-11-12 20:28:49.934 [Test worker] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 40215 (http) with context path '/'
+2025-11-12 20:28:49.954 [Test worker] INFO  g.c.d.c.DeviceControllerTest - Started DeviceControllerTest in 6.89 seconds (process running for 8.827)
+2025-11-12 20:28:50.754 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:50.990 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: iPad Pro
+2025-11-12 20:28:51.044 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: df11f572-e90a-44c4-9d96-a882813fdf0e
+2025-11-12 20:28:51.045 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: df11f572-e90a-44c4-9d96-a882813fdf0e
+2025-11-12 20:28:51.093 [Test worker] INFO  g.c.d.controller.DeviceController - Updating device with ID: df11f572-e90a-44c4-9d96-a882813fdf0e
+2025-11-12 20:28:51.104 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device updated successfully: df11f572-e90a-44c4-9d96-a882813fdf0e
+2025-11-12 20:28:51.105 [Test worker] INFO  g.c.d.controller.DeviceController - Device updated successfully: df11f572-e90a-44c4-9d96-a882813fdf0e
+2025-11-12 20:28:51.163 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.167 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: iPhone 15 Pro
+2025-11-12 20:28:51.168 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: b3cc2cba-a22b-4f98-9509-e0bf93da48e5
+2025-11-12 20:28:51.169 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: b3cc2cba-a22b-4f98-9509-e0bf93da48e5
+2025-11-12 20:28:51.186 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.190 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: Device 1
+2025-11-12 20:28:51.191 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 429f93ad-136b-43f5-8fa4-394ad362ae94
+2025-11-12 20:28:51.192 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 429f93ad-136b-43f5-8fa4-394ad362ae94
+2025-11-12 20:28:51.196 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: Device 2
+2025-11-12 20:28:51.198 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: d828ff08-f4d4-4b8f-ac0e-865adf309759
+2025-11-12 20:28:51.198 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: d828ff08-f4d4-4b8f-ac0e-865adf309759
+2025-11-12 20:28:51.202 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: Device 3
+2025-11-12 20:28:51.204 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 04fa31d9-3423-401a-937d-4ca4677df0c1
+2025-11-12 20:28:51.204 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 04fa31d9-3423-401a-937d-4ca4677df0c1
+2025-11-12 20:28:51.210 [Test worker] INFO  g.c.d.controller.DeviceController - Fetching devices by state: available
+2025-11-12 20:28:51.251 [Test worker] DEBUG org.hibernate.SQL - insert into devices (brand,creation_time,last_modified_time,name,state,version,id) values (?,?,?,?,?,?,?)
+2025-11-12 20:28:51.265 [Test worker] DEBUG org.hibernate.SQL - insert into devices (brand,creation_time,last_modified_time,name,state,version,id) values (?,?,?,?,?,?,?)
+2025-11-12 20:28:51.266 [Test worker] DEBUG org.hibernate.SQL - insert into devices (brand,creation_time,last_modified_time,name,state,version,id) values (?,?,?,?,?,?,?)
+2025-11-12 20:28:51.268 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0 where d1_0.state=?
+2025-11-12 20:28:51.275 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Found 2 devices with state: available
+2025-11-12 20:28:51.298 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.302 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: ThinkPad X1
+2025-11-12 20:28:51.303 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 0ca4ddb2-38e2-4efd-a0bb-7b203330bdee
+2025-11-12 20:28:51.303 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 0ca4ddb2-38e2-4efd-a0bb-7b203330bdee
+2025-11-12 20:28:51.308 [Test worker] INFO  g.c.d.controller.DeviceController - Deleting device with ID: 0ca4ddb2-38e2-4efd-a0bb-7b203330bdee
+2025-11-12 20:28:51.312 [Test worker] ERROR g.c.d.e.GlobalExceptionHandler - Device in use: Cannot delete device with ID 0ca4ddb2-38e2-4efd-a0bb-7b203330bdee: device is currently in use
+2025-11-12 20:28:51.335 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.339 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: iPhone 15
+2025-11-12 20:28:51.341 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 4389ae13-7bd8-4c78-9a9f-7daa7f049ffd
+2025-11-12 20:28:51.341 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 4389ae13-7bd8-4c78-9a9f-7daa7f049ffd
+2025-11-12 20:28:51.346 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: Galaxy S24
+2025-11-12 20:28:51.348 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 9c7ab47e-579e-4cff-a956-95c477c4d45a
+2025-11-12 20:28:51.348 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 9c7ab47e-579e-4cff-a956-95c477c4d45a
+2025-11-12 20:28:51.352 [Test worker] INFO  g.c.d.controller.DeviceController - Fetching all devices
+2025-11-12 20:28:51.354 [Test worker] DEBUG org.hibernate.SQL - insert into devices (brand,creation_time,last_modified_time,name,state,version,id) values (?,?,?,?,?,?,?)
+2025-11-12 20:28:51.356 [Test worker] DEBUG org.hibernate.SQL - insert into devices (brand,creation_time,last_modified_time,name,state,version,id) values (?,?,?,?,?,?,?)
+2025-11-12 20:28:51.357 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.358 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Found 2 devices
+2025-11-12 20:28:51.376 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.379 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: iPhone 15
+2025-11-12 20:28:51.381 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: e497e862-c165-43f7-ae2e-51f1012df416
+2025-11-12 20:28:51.381 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: e497e862-c165-43f7-ae2e-51f1012df416
+2025-11-12 20:28:51.385 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: MacBook Pro
+2025-11-12 20:28:51.386 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 67c14844-68d2-430c-8dd7-3f55f904a5f9
+2025-11-12 20:28:51.386 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 67c14844-68d2-430c-8dd7-3f55f904a5f9
+2025-11-12 20:28:51.390 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: Galaxy S24
+2025-11-12 20:28:51.391 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: ce22cbfa-c4b6-407a-acbf-154a20b78ccf
+2025-11-12 20:28:51.391 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: ce22cbfa-c4b6-407a-acbf-154a20b78ccf
+2025-11-12 20:28:51.400 [Test worker] INFO  g.c.d.controller.DeviceController - Fetching devices by brand: Apple
+2025-11-12 20:28:51.406 [Test worker] DEBUG org.hibernate.SQL - insert into devices (brand,creation_time,last_modified_time,name,state,version,id) values (?,?,?,?,?,?,?)
+2025-11-12 20:28:51.408 [Test worker] DEBUG org.hibernate.SQL - insert into devices (brand,creation_time,last_modified_time,name,state,version,id) values (?,?,?,?,?,?,?)
+2025-11-12 20:28:51.409 [Test worker] DEBUG org.hibernate.SQL - insert into devices (brand,creation_time,last_modified_time,name,state,version,id) values (?,?,?,?,?,?,?)
+2025-11-12 20:28:51.411 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0 where upper(d1_0.brand)=upper(?)
+2025-11-12 20:28:51.413 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Found 2 devices for brand: Apple
+2025-11-12 20:28:51.431 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.435 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: MacBook Pro
+2025-11-12 20:28:51.437 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 60ec81f4-fb6f-4f2c-a652-b16f41c8237f
+2025-11-12 20:28:51.437 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 60ec81f4-fb6f-4f2c-a652-b16f41c8237f
+2025-11-12 20:28:51.441 [Test worker] INFO  g.c.d.controller.DeviceController - Fetching device with ID: 60ec81f4-fb6f-4f2c-a652-b16f41c8237f
+2025-11-12 20:28:51.456 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.459 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: Surface Pro
+2025-11-12 20:28:51.460 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 5acff64e-6821-487a-84ba-1ac1a653ac71
+2025-11-12 20:28:51.461 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 5acff64e-6821-487a-84ba-1ac1a653ac71
+2025-11-12 20:28:51.465 [Test worker] INFO  g.c.d.controller.DeviceController - Updating device with ID: 5acff64e-6821-487a-84ba-1ac1a653ac71
+2025-11-12 20:28:51.466 [Test worker] ERROR g.c.d.e.GlobalExceptionHandler - Device in use: Cannot update name or brand of device with ID 5acff64e-6821-487a-84ba-1ac1a653ac71: device is currently in use
+2025-11-12 20:28:51.483 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.497 [Test worker] ERROR g.c.d.e.GlobalExceptionHandler - Validation error: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<global.challenge.devices.model.dto.response.DeviceResponseDTO> global.challenge.devices.controller.DeviceController.createDevice(global.challenge.devices.model.dto.request.CreateDeviceRequestDTO) with 2 errors: [Field error in object 'createDeviceRequestDTO' on field 'name': rejected value []; codes [NotBlank.createDeviceRequestDTO.name,NotBlank.name,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [createDeviceRequestDTO.name,name]; arguments []; default message [name]]; default message [Device name is required]] [Field error in object 'createDeviceRequestDTO' on field 'name': rejected value []; codes [Size.createDeviceRequestDTO.name,Size.name,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [createDeviceRequestDTO.name,name]; arguments []; default message [name],255,1]; default message [Name must be between 1 and 255 characters]] 
+2025-11-12 20:28:51.522 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.527 [Test worker] ERROR g.c.d.e.GlobalExceptionHandler - Validation error: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<global.challenge.devices.model.dto.response.DeviceResponseDTO> global.challenge.devices.controller.DeviceController.createDevice(global.challenge.devices.model.dto.request.CreateDeviceRequestDTO) with 2 errors: [Field error in object 'createDeviceRequestDTO' on field 'brand': rejected value [null]; codes [NotBlank.createDeviceRequestDTO.brand,NotBlank.brand,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [createDeviceRequestDTO.brand,brand]; arguments []; default message [brand]]; default message [Device brand is required]] [Field error in object 'createDeviceRequestDTO' on field 'state': rejected value [null]; codes [NotNull.createDeviceRequestDTO.state,NotNull.state,NotNull.global.challenge.devices.model.enums.DeviceState,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [createDeviceRequestDTO.state,state]; arguments []; default message [state]]; default message [Device state is required]] 
+2025-11-12 20:28:51.542 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.548 [Test worker] INFO  g.c.d.controller.DeviceController - Creating new device: Pixel 8
+2025-11-12 20:28:51.549 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: 2b27eeab-da68-437d-8367-f1267fa74fcd
+2025-11-12 20:28:51.550 [Test worker] INFO  g.c.d.controller.DeviceController - Device created successfully with ID: 2b27eeab-da68-437d-8367-f1267fa74fcd
+2025-11-12 20:28:51.553 [Test worker] INFO  g.c.d.controller.DeviceController - Deleting device with ID: 2b27eeab-da68-437d-8367-f1267fa74fcd
+2025-11-12 20:28:51.558 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device deleted successfully: 2b27eeab-da68-437d-8367-f1267fa74fcd
+2025-11-12 20:28:51.559 [Test worker] INFO  g.c.d.controller.DeviceController - Device deleted successfully: 2b27eeab-da68-437d-8367-f1267fa74fcd
+2025-11-12 20:28:51.564 [Test worker] INFO  g.c.d.controller.DeviceController - Fetching device with ID: 2b27eeab-da68-437d-8367-f1267fa74fcd
+2025-11-12 20:28:51.566 [Test worker] ERROR g.c.d.e.GlobalExceptionHandler - Device not found: Device not found with ID: 2b27eeab-da68-437d-8367-f1267fa74fcd
+2025-11-12 20:28:51.578 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0
+2025-11-12 20:28:51.581 [Test worker] INFO  g.c.d.controller.DeviceController - Fetching device with ID: 550e8400-e29b-41d4-a716-446655440000
+2025-11-12 20:28:51.584 [Test worker] DEBUG org.hibernate.SQL - select d1_0.id,d1_0.brand,d1_0.creation_time,d1_0.last_modified_time,d1_0.name,d1_0.state,d1_0.version from devices d1_0 where d1_0.id=?
+2025-11-12 20:28:51.585 [Test worker] ERROR g.c.d.e.GlobalExceptionHandler - Device not found: Device not found with ID: 550e8400-e29b-41d4-a716-446655440000
+2025-11-12 20:28:52.131 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device created successfully with ID: ae91136d-e8ec-4cff-abf1-b564b20410e7
+2025-11-12 20:28:52.142 [Test worker] INFO  g.c.d.service.impl.DeviceServiceImpl - Device deleted successfully: a919121e-2f5d-486c-a44d-eaa658c28b65
+2025-11-12 20:28:52.192 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-11-12 20:28:52.194 [SpringApplicationShutdownHook] DEBUG org.hibernate.SQL - drop table if exists devices cascade
+2025-11-12 20:28:52.199 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-11-12 20:28:52.206 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

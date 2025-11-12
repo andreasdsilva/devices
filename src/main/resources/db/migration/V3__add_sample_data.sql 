@@ -1,0 +1,13 @@
+-- Insert sample data for testing and development
+-- This migration should NOT be run in production
+
+-- Sample devices for testing
+INSERT INTO devices (id, name, brand, state, creation_time) VALUES
+    ('550e8400-e29b-41d4-a716-446655440001', 'iPhone 15 Pro', 'Apple', 'AVAILABLE', CURRENT_TIMESTAMP),
+    ('550e8400-e29b-41d4-a716-446655440002', 'Galaxy S24 Ultra', 'Samsung', 'IN_USE', CURRENT_TIMESTAMP),
+    ('550e8400-e29b-41d4-a716-446655440003', 'MacBook Pro M3', 'Apple', 'AVAILABLE', CURRENT_TIMESTAMP),
+    ('550e8400-e29b-41d4-a716-446655440004', 'ThinkPad X1 Carbon', 'Lenovo', 'INACTIVE', CURRENT_TIMESTAMP),
+    ('550e8400-e29b-41d4-a716-446655440005', 'iPad Pro 12.9', 'Apple', 'AVAILABLE', CURRENT_TIMESTAMP),
+    ('550e8400-e29b-41d4-a716-446655440006', 'Surface Pro 9', 'Microsoft', 'IN_USE', CURRENT_TIMESTAMP),
+    ('550e8400-e29b-41d4-a716-446655440007', 'Dell XPS 15', 'Dell', 'AVAILABLE', CURRENT_TIMESTAMP),
+    ('550e8400-e29b-41d4-a716-446655440008', 'Pixel 8 Pro', 'Google', 'INACTIVE', CURRENT_TIMESTAMP);
