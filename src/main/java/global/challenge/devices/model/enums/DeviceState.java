@@ -1,5 +1,6 @@
 package global.challenge.devices.model.enums;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import lombok.Getter;
 
@@ -16,13 +17,27 @@ public enum DeviceState {
         this.value = value;
     }
 
+    @JsonCreator
     public static DeviceState fromValue(String value) {
+        if (value == null) {
+            return null;
+        }
+
         for (DeviceState state : DeviceState.values()) {
             if (state.value.equalsIgnoreCase(value)) {
                 return state;
             }
+            if (state.name().equalsIgnoreCase(value)) {
+                return state;
+            }
+            if (state.name().replace("_", "-").equalsIgnoreCase(value)) {
+                return state;
+            }
         }
-        throw new IllegalArgumentException("Invalid device state: " + value);
+
+        throw new IllegalArgumentException(
+                String.format("Invalid device state: '%s'. Valid values are: available, in-use, inactive", value)
+        );
     }
 
     @Override
